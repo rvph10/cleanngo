@@ -467,11 +467,11 @@ Sur demande, nous délivrons un certificat de propreté attestant de notre inter
   {
     name: "Bureaux & Commerces",
     processTitle: "notre nettoyage de bureaux et commerces",
-    metaTitle: "Nettoyage de bureaux et commerces à Bruxelles | CleanNgo",
+    metaTitle: "Société de nettoyage de bureaux à Bruxelles | CleanNgo",
     description:
       "Un espace de travail propre et sain améliore la productivité, l'image de votre entreprise et le bien-être de vos collaborateurs. Nous intervenons dans vos bureaux, open spaces, salles de réunion, sanitaires et espaces communs selon un planning adapté à votre activité : tôt le matin, en soirée ou le week-end. Contrats d'entretien régulier ou interventions ponctuelles disponibles.",
     metaDescription:
-      "Nettoyage de bureaux et commerces à Bruxelles. Postes de travail, sanitaires, espaces communs. Contrats réguliers ou ponctuels. Devis gratuit.",
+      "Société de nettoyage de bureaux et commerces à Bruxelles : postes de travail, sanitaires, espaces communs. Contrat régulier ou ponctuel, devis gratuit.",
     href: "/services/bureaux-commerces",
     image: serviceImageAssets.officeCleaning,
     imagePosition: "50% 55%",
