@@ -1,9 +1,7 @@
 export interface Review {
   author: string;
-  location: string;
   rating: number;
   text: string;
-  service?: string;
 }
 
 export const googleAggregate = {
@@ -11,61 +9,75 @@ export const googleAggregate = {
   ratingCount: 61,
 };
 
+// Copied word for word from the CleanNgo Google profile: never write or edit one here.
 export const reviews: Review[] = [
   {
-    author: "Marie D.",
-    location: "Bruxelles",
+    author: "Coralie D.",
     rating: 5,
-    text: "J'ai deux enfants et un chat, donc mon appartement se salit très vite. CleanNgo est le premier service qui nettoie vraiment en profondeur sans que j'aie besoin de revérifier derrière eux. Un vrai soulagement.",
+    text: "Je recommande volontiers CleanNgo: ponctuel, très sympathique et facile à joindre. Il travaille avec sérieux et soin, mes vitres sont impeccables et les prix sont très raisonnables.",
   },
   {
-    author: "Thomas B.",
-    location: "Bruxelles",
+    author: "Anthony S.",
     rating: 5,
-    text: "Rapides, polis et incroyablement minutieux.",
+    text: "J'ai fait appel à Clean Ngo pour un ménage après déménagement pour l'état des lieux après m'être retrouvé en difficulté. Non seulement ils ont pu m'aider malgré la requête faite sous des délais très courts, mais en plus la qualité du travail était exceptionnelle. Je recommande vivement leur service, je n'hésiterai personnellement pas à de nouveau faire appel à eux si jamais l'occasion se représente. Encore merci.",
   },
   {
-    author: "Camille V.",
-    location: "Bruxelles",
-    rating: 4,
-    text: "Rentrer chez moi après leur passage change vraiment mon humeur. Tout semble plus léger et l'appartement paraît plus grand. Le seul bémol : je n'ai pas reçu de rappel la veille, mais le résultat était parfait.",
-  },
-  {
-    author: "Laurent P.",
-    location: "Bruxelles",
+    author: "Juliette V.",
     rating: 5,
-    text: "J'étais sceptique au départ : chaque service que j'avais essayé avant était soit bâclé, soit négligent. Cette équipe m'a vraiment surpris. Ils ont organisé chaque surface et ma petite cuisine n'a jamais semblé aussi lumineuse.",
+    text: "Excellent travail à Woluwe-Saint-Pierre. La terrasse et les vitres ont été nettoyées avec beaucoup de soin. Très beau résultat et équipe professionnelle.",
   },
   {
-    author: "Sophie M.",
-    location: "Bruxelles",
-    rating: 4,
-    text: "Exactement ce dont j'avais besoin après une semaine épuisante. Un léger retard à l'arrivée, mais le résultat final était impeccable. Je les rappelle sans hésiter.",
-  },
-  {
-    author: "Nathalie K.",
-    location: "Bruxelles",
+    author: "Naimi",
     rating: 5,
-    text: "Ils ont géré la poussière post-travaux comme des professionnels. Zéro trace, ce qui m'a franchement bluffé.",
-    service: "nettoyage-post-travaux",
+    text: "Nettoyage après travaux professionnel et efficace. Merci à CleanNGo pour son intervention, le résultat est impeccable.",
   },
   {
-    author: "Alexia R.",
-    location: "Bruxelles",
+    author: "Sophie R.",
     rating: 5,
-    text: "Ils utilisent des produits naturels, ce qui est essentiel avec mes allergies. L'appartement sent le propre sans cette odeur chimique agressive. Je recommande vraiment.",
+    text: "Appartement dans un état de saleté indescriptible qui, en fin de journée, était dans un état de propreté absolument impressionnant ! L’équipe est professionnelle, réactive… et, qui plus est, tellement souriante et aimable ! Je recommande sans aucune hésitation !",
   },
   {
-    author: "Julia S.",
-    location: "Bruxelles",
-    rating: 4,
-    text: "Rentrer chez moi après le nettoyage, c'est comme découvrir un autre appartement. Vraiment agréable, juste un créneau légèrement décalé par rapport à ce qui était prévu.",
-  },
-  {
-    author: "Pierre F.",
-    location: "Bruxelles",
+    author: "Kim Uyên P.",
     rating: 5,
-    text: "Mon appartement n'a jamais été aussi calme et ordonné. Je comprends maintenant pourquoi on dit que l'ordre extérieur apaise l'esprit.",
+    text: "J’ai fait appel à Clean Ngo pour le nettoyage de mes corniches. Ponctualité, amabilité et travail impeccable! On fera appel à Clean Ngo chaque année! Nous recommandons à 100%!",
+  },
+  {
+    author: "Funda G.",
+    rating: 5,
+    text: "Très bon travail ! Les vitres et les châssis n’étaient pas faciles à nettoyer, mais tout a été fait avec soin et efficacité. Équipe sympathique et professionnelle. Merci pour le service !",
+  },
+  {
+    author: "Matheo D.",
+    rating: 5,
+    text: "Excellent service à Bruxelles ! Mes vitres et ma véranda sont impeccables, avec un travail très soigné et professionnel. Équipe ponctuelle, efficace et sympathique. Je recommande vivement CleanNgo pour le nettoyage de vitres et de vérandas !",
+  },
+  {
+    author: "Evelyne M.",
+    rating: 5,
+    text: "Excellent professionnel ! Le travail de Pascal est irréprochable à des prix plus que corrects! Ponctuel, appliqué et très sympa. Le nettoyage de mes vitres a été fait à la perfection. Un service de grande qualité que je recommande sans hésiter.",
+  },
+];
+
+export const contactReviews: Review[] = [
+  {
+    author: "Yaëlle C.",
+    rating: 5,
+    text: "Professionnel, sérieux, ponctuel. Je vous le recommande",
+  },
+  {
+    author: "Augustin B.",
+    rating: 5,
+    text: "Nettoyage de très haute qualité et flexibilité au top, encore un tout grand merci !",
+  },
+  {
+    author: "Francesco D.",
+    rating: 5,
+    text: "Merci, très bon travail pour le nettoyage de fin de location. Tout était parfait pour l’état des lieux.",
+  },
+  {
+    author: "Catherine E.",
+    rating: 5,
+    text: "Ngo effectue un travail soigné et de qualité. Nous recommandons.",
   },
 ];
 

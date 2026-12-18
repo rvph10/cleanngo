@@ -7,7 +7,6 @@ import CTA from "@/components/sections/CTA.astro";
 import ServiceAreas from "@/components/sections/ServiceAreas.astro";
 import RelatedServices from "@/components/sections/RelatedServices.astro";
 import { getServices } from "@/data/services";
-import { reviews } from "@/data/reviews";
 import { getLocaleFromUrl } from "@/i18n/config";
 import { pagePath, serviceAlternates } from "@/i18n/routes";
 import { useTranslations } from "@/i18n/ui";
@@ -22,8 +21,6 @@ const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale);
 const services = getServices(locale);
 const service = services.find((s) => s.id === serviceId)!;
-const slug = service.id;
-const serviceReviews = reviews.filter((r) => !r.service || r.service === slug).slice(0, 3);
 const contactPath = pagePath("contact", locale);
 const servicesPath = pagePath("services", locale);
 
@@ -147,12 +144,6 @@ const faqItems = service.faqItems;
         priceCurrency: "EUR",
         availability: "https://schema.org/InStock",
       },
-      review: serviceReviews.map((r) => ({
-        "@type": "Review",
-        author: { "@type": "Person", name: r.author },
-        reviewRating: { "@type": "Rating", ratingValue: String(r.rating), bestRating: "5" },
-        reviewBody: r.text,
-      })),
     })}
   />
   <Container class="mt-12 items-center">

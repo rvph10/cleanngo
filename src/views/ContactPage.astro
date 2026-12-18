@@ -5,6 +5,7 @@ import SectionLabel from "@components/ui/SectionLabel.astro";
 import Button from "@components/ui/Button.astro";
 import StarRating from "@components/ui/StarRating.astro";
 import { getServices } from "@/data/services";
+import { contactReviews } from "@/data/reviews";
 import { getLocaleFromUrl } from "@/i18n/config";
 import { pageAlternates } from "@/i18n/routes";
 import { useTranslations } from "@/i18n/ui";
@@ -16,26 +17,7 @@ const services = getServices(locale);
 // Reviews are quoted as written on Google (in French), never translated.
 const reviewLang = locale === "fr" ? undefined : "fr";
 
-const reviews = [
-  {
-    text: "Rentrer chez moi après leur passage, c'est comme retrouver un appartement neuf. Calme, propre et frais.",
-    platform: reviewSource,
-  },
-  {
-    text: "J'ai essayé d'autres services, mais CleanNgo est dans une autre catégorie. Attentionnés, soigneux et constants.",
-    platform: reviewSource,
-  },
-  {
-    text: "J'adore qu'ils utilisent des produits naturels : mes enfants et mon chien sont en sécurité, et tout sent divinement bon.",
-    platform: reviewSource,
-  },
-  {
-    text: "Ponctualité parfaite, travail impeccable. Je recommande CleanNgo les yeux fermés à toute ma famille.",
-    platform: reviewSource,
-  },
-];
-
-const marqueeReviews = [...reviews, ...reviews, ...reviews];
+const marqueeReviews = [...contactReviews, ...contactReviews, ...contactReviews];
 ---
 
 <BaseLayout title={t.title} description={t.description} alternates={pageAlternates("contact")}>
@@ -513,7 +495,7 @@ const marqueeReviews = [...reviews, ...reviews, ...reviews];
         {
           marqueeReviews.map((review, i) => (
             <div
-              aria-hidden={i >= reviews.length ? "true" : undefined}
+              aria-hidden={i >= contactReviews.length ? "true" : undefined}
               class="flex w-87.5 flex-col items-center justify-center gap-6 rounded-3xl bg-(--color-surface-secondary) p-10 text-center sm:w-112.5"
             >
               <StarRating size="lg" />
@@ -526,7 +508,7 @@ const marqueeReviews = [...reviews, ...reviews, ...reviews];
               </p>
 
               <p class="text-sm font-bold tracking-widest text-(--color-text-primary)/60 uppercase">
-                {review.platform}
+                {review.author} ({reviewSource})
               </p>
             </div>
           ))
