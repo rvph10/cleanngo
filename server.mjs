@@ -37,11 +37,18 @@ const SECURITY_HEADERS = {
 const HASHED_ASSET_CACHE = "public, max-age=31536000, immutable";
 // Files from public/ keep stable names, so revalidate after a week.
 const PUBLIC_ASSET_CACHE = "public, max-age=604800, stale-while-revalidate=86400";
+// Pull request previews live under lab.upintown.dev: they must never compete with the live site in search results.
+const PREVIEW_HOST_RE = /\.lab\.upintown\.dev$/i;
+
 const PUBLIC_ASSET_RE = /\.(mp4|webm|avif|webp|jpg|jpeg|png|svg|gif|ico|woff2|woff|ttf)$/i;
 
 const server = http.createServer((req, res) => {
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
     res.setHeader(name, value);
+  }
+
+  if (PREVIEW_HOST_RE.test((req.headers.host ?? "").split(":")[0])) {
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
   }
 
   const pathname = (req.url ?? "/").split("?")[0];
