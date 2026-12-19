@@ -7,6 +7,8 @@ import { useTranslations } from "@/i18n/ui";
 
 const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale).hero;
+// The codec lets browsers without AV1 skip straight to the H.264 source.
+const mobileAv1Type = 'video/mp4; codecs="av01.0.04M.10"';
 ---
 
 <section class="w-full pt-8 lg:pt-12">
@@ -31,7 +33,7 @@ const t = useTranslations(locale).hero;
           data-hero-video
           class="absolute inset-0 h-full w-full object-cover"
         >
-          <source src={imageAssets.heroVideoMobileWebm} type="video/webm" />
+          <source src={imageAssets.heroVideoMobileAv1} type={mobileAv1Type} />
           <source src={imageAssets.heroVideoMobileMp4} type="video/mp4" />
         </video>
       </div>
@@ -159,13 +161,16 @@ const t = useTranslations(locale).hero;
   // with critical resources (fonts, CSS, LCP) during the initial render.
   function startHeroVideos() {
     document.querySelectorAll<HTMLVideoElement>("video[data-hero-video]").forEach((v) => {
-      // Skip videos hidden by CSS (the mobile video on desktop and vice-versa)
-      // to avoid downloading and decoding a video that is never displayed.
-      if (getComputedStyle(v).display !== "none") {
+      // The breakpoint hides a wrapper, not the video itself, so its own computed
+      // display never says "none": check that it is actually laid out.
+      if (v.getClientRects().length > 0) {
         v.play().catch(() => {});
+      } else {
+        v.pause();
       }
     });
   }
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", startHeroVideos);
   if (document.readyState === "complete") {
     startHeroVideos();
   } else {
