@@ -179,7 +179,9 @@ const fr = {
     sectionAria: "Zones d'intervention CleanNgo",
     label: "Zones d'intervention",
     title: "Bruxelles & toute la périphérie",
-    listAria: "Communes desservies",
+    alsoIn: (areas: string) => `Nous intervenons aussi à ${areas}.`,
+    windowCleaningTitle: "Nettoyage de vitres près de chez vous",
+    windowCleaningIn: (commune: string) => `Nettoyage de vitres à ${commune}`,
     list: [
       "Bruxelles",
       "Ixelles",
@@ -219,7 +221,7 @@ const fr = {
     label: "Services de nettoyage agréé",
     title: "Ce que nous nettoyons",
     listAria: "Nos services",
-    text: "Nos prestations les plus demandées. Vitres, vérandas, panneaux solaires, ou autre chose ?",
+    text: "Laveurs de vitres à Bruxelles depuis plus de 10 ans, nous nettoyons vos vitres et châssis, intérieur et extérieur, chez les particuliers comme dans les commerces et bureaux. Nous entretenons aussi vérandas, panneaux solaires, terrasses et gouttières.",
     discoverAll: "Découvrir tous nos services",
   },
   team: {
@@ -241,9 +243,9 @@ const fr = {
     details: "Détails du service",
   },
   home: {
-    title: "Nettoyage de vitres, vérandas et panneaux solaires à Bruxelles",
+    title: "Laveur de vitres à Bruxelles : nettoyage de vitres | CleanNgo",
     description:
-      "Lavage de vitres, nettoyage de vérandas, panneaux solaires, gouttières et bureaux à Bruxelles. Matériel professionnel. Devis gratuit.",
+      "Laveur de vitres à Bruxelles pour particuliers et professionnels : vitres, châssis, vérandas et panneaux solaires. Noté 4,9 sur Google. Devis gratuit.",
   },
   servicesPage: {
     title: "Nos services d'entretien de bâtiment à Bruxelles | CleanNgo",
@@ -541,7 +543,9 @@ const nl: UIStrings = {
     sectionAria: "Werkgebied van CleanNgo",
     label: "Werkgebied",
     title: "Brussel & de hele rand",
-    listAria: "Gemeenten waar we werken",
+    alsoIn: (areas: string) => `We werken ook in ${areas}.`,
+    windowCleaningTitle: "Ramen wassen bij u in de buurt",
+    windowCleaningIn: (commune: string) => `Ramen wassen in ${commune}`,
     list: [
       "Brussel",
       "Elsene",
@@ -581,7 +585,7 @@ const nl: UIStrings = {
     label: "Erkende schoonmaakdiensten",
     title: "Wat we reinigen",
     listAria: "Onze diensten",
-    text: "Onze meest gevraagde diensten. Ramen, veranda's, zonnepanelen of iets anders?",
+    text: "Als glazenwassers met meer dan 10 jaar ervaring in Brussel reinigen we uw ramen en raamkaders, binnen en buiten, bij particulieren, winkels en kantoren. We onderhouden ook veranda's, zonnepanelen, terrassen en dakgoten.",
     discoverAll: "Ontdek al onze diensten",
   },
   team: {
@@ -900,7 +904,9 @@ const en: UIStrings = {
     sectionAria: "CleanNgo service area",
     label: "Service area",
     title: "Brussels & the surrounding area",
-    listAria: "Towns we cover",
+    alsoIn: (areas: string) => `We also work in ${areas}.`,
+    windowCleaningTitle: "Window cleaning near you",
+    windowCleaningIn: (commune: string) => `Window cleaning in ${commune}`,
     list: [
       "Brussels",
       "Ixelles",
@@ -940,7 +946,7 @@ const en: UIStrings = {
     label: "Professional cleaning services",
     title: "What we clean",
     listAria: "Our services",
-    text: "Our most requested services. Windows, conservatories, solar panels, or something else?",
+    text: "Window cleaners in Brussels for over 10 years, we clean your windows and frames, inside and out, for homes, shops and offices. We also look after conservatories, solar panels, patios and gutters.",
     discoverAll: "See all our services",
   },
   team: {

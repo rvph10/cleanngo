@@ -1,10 +1,28 @@
 ---
 import SectionLabel from "@components/ui/SectionLabel.astro";
+import { getCommune } from "@/data/communes.i18n";
 import { getLocaleFromUrl } from "@/i18n/config";
+import { communeServicePairs, communeServicePath } from "@/i18n/routes";
 import { useTranslations } from "@/i18n/ui";
 
-const t = useTranslations(getLocaleFromUrl(Astro.url)).areas;
-const areas = t.list;
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale).areas;
+
+const windowCleaningLinks = communeServicePairs()
+  .filter(({ serviceId }) => serviceId === "nettoyage-vitres")
+  .map(({ communeId, serviceId }) => {
+    const { name } = getCommune(communeId, locale)!;
+    return {
+      name,
+      href: communeServicePath(communeId, serviceId, locale),
+      label: t.windowCleaningIn(name),
+    };
+  });
+
+const linkedNames = new Set(windowCleaningLinks.map(({ name }) => name));
+const otherAreas = new Intl.ListFormat(locale).format(
+  t.list.filter((area) => !linkedNames.has(area))
+);
 ---
 
 <section class="w-full" aria-label={t.sectionAria}>
@@ -20,14 +38,27 @@ const areas = t.list;
       </h2>
     </div>
 
-    <ul data-reveal="cards" class="flex flex-wrap gap-2" aria-label={t.listAria}>
+    <h3 class="font-display mb-4 text-2xl font-bold">{t.windowCleaningTitle}</h3>
+    <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
       {
-        areas.map((area) => (
-          <li class="rounded-full bg-(--color-background) px-4 py-2 text-sm font-semibold text-(--color-text-primary)/70">
-            {area}
+        windowCleaningLinks.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              class="flex h-full min-h-12 items-center justify-between gap-3 rounded-2xl bg-(--color-background) px-5 py-3 font-semibold text-(--color-text-primary) transition-colors duration-200 hover:bg-(--color-accent)"
+            >
+              {label}
+              <svg class="h-5 w-5 shrink-0" aria-hidden="true">
+                <use href="#icon-arrow-right" />
+              </svg>
+            </a>
           </li>
         ))
       }
     </ul>
+
+    <p class="mt-6 mb-0 max-w-4xl text-base leading-relaxed text-(--color-text-primary)/70">
+      {t.alsoIn(otherAreas)}
+    </p>
   </div>
 </section>
