@@ -179,7 +179,7 @@ const fr = {
     sectionAria: "Zones d'intervention CleanNgo",
     label: "Zones d'intervention",
     title: "Bruxelles & toute la périphérie",
-    listAria: "Communes desservies",
+    alsoIn: (areas: string) => `Nous intervenons aussi à ${areas}.`,
     windowCleaningTitle: "Nettoyage de vitres près de chez vous",
     windowCleaningIn: (commune: string) => `Nettoyage de vitres à ${commune}`,
     list: [
@@ -543,7 +543,7 @@ const nl: UIStrings = {
     sectionAria: "Werkgebied van CleanNgo",
     label: "Werkgebied",
     title: "Brussel & de hele rand",
-    listAria: "Gemeenten waar we werken",
+    alsoIn: (areas: string) => `We werken ook in ${areas}.`,
     windowCleaningTitle: "Ramen wassen bij u in de buurt",
     windowCleaningIn: (commune: string) => `Ramen wassen in ${commune}`,
     list: [
@@ -904,7 +904,7 @@ const en: UIStrings = {
     sectionAria: "CleanNgo service area",
     label: "Service area",
     title: "Brussels & the surrounding area",
-    listAria: "Towns we cover",
+    alsoIn: (areas: string) => `We also work in ${areas}.`,
     windowCleaningTitle: "Window cleaning near you",
     windowCleaningIn: (commune: string) => `Window cleaning in ${commune}`,
     list: [

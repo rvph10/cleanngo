@@ -7,14 +7,22 @@ import { useTranslations } from "@/i18n/ui";
 
 const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale).areas;
-const areas = t.list;
 
 const windowCleaningLinks = communeServicePairs()
   .filter(({ serviceId }) => serviceId === "nettoyage-vitres")
-  .map(({ communeId, serviceId }) => ({
-    href: communeServicePath(communeId, serviceId, locale),
-    label: t.windowCleaningIn(getCommune(communeId, locale)!.name),
-  }));
+  .map(({ communeId, serviceId }) => {
+    const { name } = getCommune(communeId, locale)!;
+    return {
+      name,
+      href: communeServicePath(communeId, serviceId, locale),
+      label: t.windowCleaningIn(name),
+    };
+  });
+
+const linkedNames = new Set(windowCleaningLinks.map(({ name }) => name));
+const otherAreas = new Intl.ListFormat(locale).format(
+  t.list.filter((area) => !linkedNames.has(area))
+);
 ---
 
 <section class="w-full" aria-label={t.sectionAria}>
@@ -30,17 +38,7 @@ const windowCleaningLinks = communeServicePairs()
       </h2>
     </div>
 
-    <ul data-reveal="cards" class="flex flex-wrap gap-2" aria-label={t.listAria}>
-      {
-        areas.map((area) => (
-          <li class="rounded-full bg-(--color-background) px-4 py-2 text-sm font-semibold text-(--color-text-primary)/70">
-            {area}
-          </li>
-        ))
-      }
-    </ul>
-
-    <h3 class="font-display mt-10 mb-4 text-2xl font-bold">{t.windowCleaningTitle}</h3>
+    <h3 class="font-display mb-4 text-2xl font-bold">{t.windowCleaningTitle}</h3>
     <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
       {
         windowCleaningLinks.map(({ href, label }) => (
@@ -58,5 +56,9 @@ const windowCleaningLinks = communeServicePairs()
         ))
       }
     </ul>
+
+    <p class="mt-6 mb-0 max-w-4xl text-base leading-relaxed text-(--color-text-primary)/70">
+      {t.alsoIn(otherAreas)}
+    </p>
   </div>
 </section>
