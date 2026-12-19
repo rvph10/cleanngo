@@ -1,10 +1,20 @@
 ---
 import SectionLabel from "@components/ui/SectionLabel.astro";
+import { getCommune } from "@/data/communes.i18n";
 import { getLocaleFromUrl } from "@/i18n/config";
+import { communeServicePairs, communeServicePath } from "@/i18n/routes";
 import { useTranslations } from "@/i18n/ui";
 
-const t = useTranslations(getLocaleFromUrl(Astro.url)).areas;
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale).areas;
 const areas = t.list;
+
+const windowCleaningLinks = communeServicePairs()
+  .filter(({ serviceId }) => serviceId === "nettoyage-vitres")
+  .map(({ communeId, serviceId }) => ({
+    href: communeServicePath(communeId, serviceId, locale),
+    label: t.windowCleaningIn(getCommune(communeId, locale)!.name),
+  }));
 ---
 
 <section class="w-full" aria-label={t.sectionAria}>
@@ -25,6 +35,25 @@ const areas = t.list;
         areas.map((area) => (
           <li class="rounded-full bg-(--color-background) px-4 py-2 text-sm font-semibold text-(--color-text-primary)/70">
             {area}
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3 class="font-display mt-10 mb-4 text-2xl font-bold">{t.windowCleaningTitle}</h3>
+    <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        windowCleaningLinks.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              class="flex h-full min-h-12 items-center justify-between gap-3 rounded-2xl bg-(--color-background) px-5 py-3 font-semibold text-(--color-text-primary) transition-colors duration-200 hover:bg-(--color-accent)"
+            >
+              {label}
+              <svg class="h-5 w-5 shrink-0" aria-hidden="true">
+                <use href="#icon-arrow-right" />
+              </svg>
+            </a>
           </li>
         ))
       }
